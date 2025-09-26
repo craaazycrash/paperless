@@ -1,0 +1,259 @@
+    :root {
+      --bg-color: #f8fafc;
+      --text-color: #1e293b;
+      --editor-bg: #ffffff;
+      --editor-border: #e2e8f0;
+      --editor-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --button-bg: #3b82f6;
+      --button-text: #ffffff;
+      --button-hover: #2563eb;
+      --button-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.1);
+      --theme-button-bg: #64748b;
+      --theme-button-hover: #475569;
+      --accent-color: #8b5cf6;
+      --card-bg: #ffffff;
+      --border-radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #000000;
+      --text-color: #ffffff;
+      --editor-bg: #0d0d0d;
+      --editor-border: #1a1a1a;
+      --editor-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.8);
+      --button-bg: #3b82f6;
+      --button-text: #ffffff;
+      --button-hover: #2563eb;
+      --theme-button-bg: #1a1a1a;
+      --theme-button-hover: #333333;
+      --accent-color: #8b5cf6;
+      --card-bg: #0d0d0d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--bg-color) 0%, color-mix(in srgb, var(--bg-color) 95%, var(--accent-color)) 100%);
+      color: var(--text-color);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      min-height: 100vh;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      padding: 2px;
+    }
+
+    .top-bar .theme-btn {
+      border-radius: 50px;
+      font-size: 14px;
+      box-shadow: 0 3px 6px -2px rgb(0 0 0 / 0.2);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--editor-shadow);
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--editor-border);
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      font-size: 2.5rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--accent-color), var(--button-bg));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+
+    .subtitle {
+      color: color-mix(in srgb, var(--text-color) 70%, transparent);
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      font-weight: 300;
+    }
+
+    #editor {
+      background-color: var(--editor-bg);
+      color: var(--text-color);
+      border: 2px solid var(--editor-border);
+      border-radius: var(--border-radius);
+      padding: 16px;
+      font-size: 16px;
+      min-height: 400px;
+      margin: 20px 0;
+      width: 100%;
+      outline: none;
+      text-align: left;
+      line-height: 1.6;
+      box-shadow: inset var(--editor-shadow);
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    #editor:focus {
+      border-color: var(--button-bg);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--button-bg) 20%, transparent);
+    }
+
+    #editor:empty:before {
+      content: "Start typing your text here...";
+      color: color-mix(in srgb, var(--text-color) 50%, transparent);
+      font-style: italic;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+      padding: 10px;
+      background: color-mix(in srgb, var(--card-bg) 50%, var(--bg-color));
+      border-radius: var(--border-radius);
+      border: 1px solid var(--editor-border);
+    }
+
+    button, select {
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--button-shadow);
+      font-family: inherit;
+    }
+
+    .format-btn {
+      background: linear-gradient(135deg, var(--button-bg), color-mix(in srgb, var(--button-bg) 90%, #000));
+      color: var(--button-text);
+      min-width: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .format-btn:hover {
+      background: linear-gradient(135deg, var(--button-hover), color-mix(in srgb, var(--button-hover) 90%, #000));
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px -2px rgb(0 0 0 / 0.2);
+    }
+
+    .format-btn:active {
+      transform: translateY(0);
+    }
+
+    select {
+      background: var(--editor-bg);
+      color: var(--text-color);
+      border: 2px solid var(--editor-border);
+      padding: 10px 12px;
+      min-width: 140px;
+    }
+
+    select:hover {
+      border-color: var(--button-bg);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      padding: 8px 16px;
+      font-size: 16px;
+    }
+
+    .download-btn:hover {
+      background: linear-gradient(135deg, #059669, #047857);
+      transform: translateY(-1px);
+    }
+
+    .theme-btn {
+      background: linear-gradient(135deg, var(--theme-button-bg), color-mix(in srgb, var(--theme-button-bg) 90%, #000));
+      color: var(--button-text);
+      padding: 8px 16px;
+      font-size: 16px;
+    }
+
+    .theme-btn:hover {
+      background: linear-gradient(135deg, var(--theme-button-hover), color-mix(in srgb, var(--theme-button-hover) 90%, #000));
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 10px;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      #editor {
+        min-height: 300px;
+        font-size: 16px;
+        padding: 20px;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .toolbar > * {
+        width: 100%;
+      }
+
+      button, select {
+        padding: 14px 16px;
+        font-size: 16px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-buttons button {
+        width: 100%;
+        padding: 16px;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      animation: fadeIn 0.6s ease-out;
+    }

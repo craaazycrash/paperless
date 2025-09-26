@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paperless</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script&family=Great+Vibes&family=Sacramento&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="top-bar">
+    <button class="theme-btn" onclick="toggleTheme()">
+      <span id="themeIcon">🌙</span> 
+      <span id="themeText">Dark Theme</span>
+    </button>
+  </div>
+
+  <div class="container">
+    <h1>Paperless</h1>
+    <p class="subtitle">✨Distraction-free writing, the paperless way!</p>
+
+    <div class="toolbar">
+      <button class="format-btn" onclick="format('bold')" title="Bold">
+        <strong>B</strong>
+      </button>
+      <button class="format-btn" onclick="format('italic')" title="Italic">
+        <em>I</em>
+      </button>
+      <button class="format-btn" onclick="format('underline')" title="Underline">
+        <u>U</u>
+      </button>
+
+      <select onchange="format('fontName', this.value)" title="Font Family">
+        <option value="Inter">Inter</option>
+        <option value="Arial">Arial</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Verdana">Verdana</option>
+        <option value="cursive">Cursive</option>
+        <option value="Lucida Handwriting">Lucida Handwriting</option>
+        <option value="Brush Script MT">Brush Script MT</option>
+        <option value="Dancing Script">Dancing Script</option>
+        <option value="Great Vibes">Great Vibes</option>
+      </select>
+
+      <select onchange="format('fontSize', this.value)" title="Font Size">
+        <option value="2">Small</option>
+        <option value="3" selected>Normal</option>
+        <option value="5">Large</option>
+        <option value="7">Huge</option>
+      </select>
+    </div>
+
+    <div id="editor" contenteditable="true"></div>
+
+    <div class="action-buttons">
+      <button class="download-btn" onclick="download()">
+        📥 Download File
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let currentTheme = localStorage.getItem('theme') || 'light';
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const themeIcon = document.getElementById('themeIcon');
+      const themeText = document.getElementById('themeText');
+
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Light Theme';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Dark Theme';
+      }
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      applyTheme(currentTheme);
+      localStorage.setItem('theme', currentTheme);
+    }
+
+    applyTheme(currentTheme);
+
+    function format(command, value = null) {
+      document.execCommand(command, false, value);
+    }
+
+    function download() {
+      let content = document.getElementById("editor").innerHTML.trim();
+
+      if (!content) {
+        alert("Please enter some text before downloading!");
+        return;
+      }
+
+      let blob = new Blob([content], { type: "text/html" });
+      let link = document.createElement("a");
+
+      link.href = URL.createObjectURL(blob);
+      link.download = "notes.html";
+      link.click();
+
+      URL.revokeObjectURL(link.href);
+    }
+  </script>
+</body>
+</html>
